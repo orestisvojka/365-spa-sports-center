@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | 365 SPA & SPORTS CENTER</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Premium Custom Styles */
+        :root {
+            --primary: #C1A57B;
+            --dark: #050505;
+            --darker: #020202;
+            --light: #E0D6C2;
+            --accent-start: #FF6A00;
+            --accent-middle: #EE0979;
+            --accent-end: #8A2BE2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(45deg, var(--primary), var(--light), var(--primary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite, float 4s ease-in-out infinite;
+            margin-bottom: 2rem;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(193, 165, 123, 0.2);
+            border-radius: 4px;
+            margin: 2rem auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--light));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+            animation: shimmer 2s infinite;
+        }
+
+        /* Premium Animations */
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { 
+                box-shadow: 0 0 0 0 rgba(193, 165, 123, 0.6);
+            }
+            50% { 
+                box-shadow: 0 0 0 20px rgba(193, 165, 123, 0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 25px rgba(193, 165, 123, 0.4);
+            }
+            to {
+                box-shadow: 0 0 45px rgba(193, 165, 123, 0.8);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Premium Navbar */
+        .navbar-premium {
+            background: rgba(2, 2, 2, 0.95);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(193, 165, 123, 0.15);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--light));
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Premium Buttons */
+        .btn-premium {
+            background: linear-gradient(135deg, var(--primary), #D4B78F);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(193, 165, 123, 0.4);
+            animation: glow 1.5s infinite alternate;
+        }
+
+        /* Luxury Service Cards */
+        .service-card-premium {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(5, 5, 5, 0.95));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(193, 165, 123, 0.2);
+            border-radius: 20px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(193, 165, 123, 0.1), transparent);
+            transition: left 0.8s;
+        }
+
+        .service-card-premium:hover::before {
+            left: 100%;
+        }
+
+        .service-card-premium:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: rgba(193, 165, 123, 0.5);
+            box-shadow: 0 25px 50px rgba(193, 165, 123, 0.2);
+        }
+
+        /* Premium Background Effects */
+        .premium-bg {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, var(--darker) 100%);
+            position: relative;
+        }
+
+        .premium-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(193, 165, 123, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(193, 165, 123, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(193, 165, 123, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Gold Gradient Text */
+        .gold-text {
+            background: linear-gradient(45deg, var(--primary), var(--light), var(--primary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        /* Floating Elements */
+        .float-slow {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .float-medium {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-fast {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary), var(--light));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, var(--light), var(--primary));
+        }
+
+        /* Premium Footer */
+        .footer-premium {
+            background: linear-gradient(135deg, var(--darker) 0%, #080808 100%);
+            border-top: 1px solid rgba(193, 165, 123, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(193, 165, 123, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(193, 165, 123, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            transition: all 0.4s ease;
+            border: 1px solid rgba(193, 165, 123, 0.3);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            border-color: var(--primary);
+            background: rgba(193, 165, 123, 0.1);
+            box-shadow: 0 10px 25px rgba(193, 165, 123, 0.3);
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            background: linear-gradient(-45deg, var(--darker), #080808, var(--dark), #0a0a0a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        /* Text Glow */
+        .text-glow {
+            text-shadow: 0 0 30px rgba(193, 165, 123, 0.7);
+        }
+
+        /* Section Dividers */
+        .premium-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 4rem 0;
+            opacity: 0.3;
+        }
+
+        /* Pulse Animation */
+        .pulse-premium {
+            animation: pulseGold 3s infinite;
+        }
+
+        /* Team Member Cards */
+        .team-card {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(5, 5, 5, 0.95));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(193, 165, 123, 0.2);
+            border-radius: 20px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(193, 165, 123, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .team-card:hover::before {
+            left: 100%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(193, 165, 123, 0.4);
+            box-shadow: 0 20px 40px rgba(193, 165, 123, 0.2);
+        }
+
+        /* Value Cards */
+        .value-card {
+            background: linear-gradient(135deg, rgba(193, 165, 123, 0.1), rgba(193, 165, 123, 0.05));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(193, 165, 123, 0.2);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(193, 165, 123, 0.4);
+            box-shadow: 0 15px 30px rgba(193, 165, 123, 0.15);
+        }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), transparent);
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            left: -9px;
+            top: 0;
+        }
+    </style>
+</head>
+<body class="premium-bg min-h-screen">
+    <!-- Luxury Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                365 SPA & SPORTS
+            </div>
+            <div class="loading-bar">
+                <div id="loadingProgress" class="loading-progress"></div>
+            </div>
+            <p class="text-light/60 mt-6 text-lg font-light">Loading Our Story...</p>
+        </div>
+    </div>
+
+    <!-- Premium Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 bg-transparent">
+        <div class="container mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <!-- Luxury Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-3xl font-serif font-bold gold-text text-glow">
+                        365 SPA & SPORTS
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-10">
+                    <a href="index.html" class="nav-link text-light/90 hover:text-primary text-lg font-medium transition-all duration-500">
+                        Home
+                    </a>
+                    <a href="about.html" class="nav-link text-light/90 hover:text-primary text-lg font-medium transition-all duration-500">
+                        About
+                    </a>
+                    <a href="services.html" class="nav-link text-light/90 hover:text-primary text-lg font-medium transition-all duration-500">
+                        Services
+                    </a>
+                    <a href="contact.html" class="nav-link text-light/90 hover:text-primary text-lg font-medium transition-all duration-500">
+                        Contact
+                    </a>
+                    <a href="contact.html" class="btn-premium text-dark px-8 py-4 rounded-2xl font-semibold text-lg shadow-2xl">
+                        Book Experience
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button class="mobile-menu-button text-light hover:text-primary transition-all duration-500 p-3 rounded-xl bg-darker/80 backdrop-blur-sm border border-primary/30" onclick="toggleMobileMenu()">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 right-0 bg-darker/98 backdrop-blur-2xl border-t border-primary/20 shadow-2xl">
+                <div class="container mx-auto px-6 py-8 space-y-6">
+                    <a href="index.html" class="block nav-link text-light/90 hover:text-primary text-xl transition-all duration-500 py-4 border-b border-primary/10">
+                        Home
+                    </a>
+                    <a href="about.html" class="block nav-link text-light/90 hover:text-primary text-xl transition-all duration-500 py-4 border-b border-primary/10">
+                        About
+                    </a>
+                    <a href="services.html" class="block nav-link text-light/90 hover:text-primary text-xl transition-all duration-500 py-4 border-b border-primary/10">
+                        Services
+                    </a>
+                    <a href="contact.html" class="block nav-link text-light/90 hover:text-primary text-xl transition-all duration-500 py-4 border-b border-primary/10">
+                        Contact
+                    </a>
+                    <a href="contact.html" class="block btn-premium text-dark px-8 py-4 rounded-2xl font-semibold text-lg text-center mt-6 shadow-2xl">
+                        Book Experience
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-32">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 animated-bg"></div>
+        
+        <!-- Floating Particles -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-4 h-4 bg-primary/30 rounded-full float-slow"></div>
+            <div class="absolute top-1/3 right-1/3 w-6 h-6 bg-primary/20 rounded-full float-medium"></div>
+            <div class="absolute bottom-1/4 left-1/3 w-3 h-3 bg-primary/40 rounded-full float-fast"></div>
+        </div>
+
+        <div class="relative z-10 text-center container mx-auto px-6">
+            <h1 class="text-6xl md:text-7xl font-serif font-bold mb-8" style="animation: fadeInUp 1s ease">
+                Our <span class="gold-text">Story</span>
+            </h1>
+            <p class="text-2xl md:text-3xl text-light/80 mb-12" style="animation: fadeInUp 1s ease 0.3s both">
+                A legacy of wellness, strength, and balance that transforms lives every day of the year
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center" style="animation: fadeInUp 1s ease 0.6s both">
+                <a href="#our-mission" class="btn-premium text-dark px-12 py-6 rounded-2xl font-semibold text-xl">
+                    Our Mission
+                </a>
+                <a href="#our-team" class="border-2 border-primary text-primary px-12 py-6 rounded-2xl font-semibold text-xl hover:bg-primary hover:text-dark transition-all duration-500">
+                    Meet Our Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="our-mission" class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div style="animation: slideInLeft 1s ease">
+                    <h2 class="text-5xl font-serif font-bold mb-8">
+                        Our <span class="gold-text">Mission</span> & Vision
+                    </h2>
+                    <p class="text-xl text-light/70 mb-8 leading-relaxed">
+                        To create an unparalleled wellness sanctuary where luxury meets transformation, 
+                        empowering individuals to achieve perfect harmony between mind, body, and spirit.
+                    </p>
+                    <p class="text-xl text-light/70 mb-12 leading-relaxed">
+                        We envision a world where everyone has access to premium wellness experiences 
+                        that nurture their complete being, fostering communities of health, strength, and balance.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <a href="services.html" class="btn-premium text-dark px-8 py-4 rounded-2xl font-semibold text-lg text-center">
+                            Explore Services
+                        </a>
+                        <a href="contact.html" class="border-2 border-primary text-primary px-8 py-4 rounded-2xl font-semibold text-lg text-center hover:bg-primary hover:text-dark transition-all duration-500">
+                            Join Our Community
+                        </a>
+                    </div>
+                </div>
+                <div class="service-card-premium p-8" style="animation: slideInRight 1s ease">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Our Luxury Facility" 
+                         class="w-full h-96 object-cover rounded-2xl mb-6">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-semibold text-light mb-2">State-of-the-Art Facility</h3>
+                        <p class="text-light/70">15,000 sq ft of premium wellness space</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="py-24 bg-dark/50 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-serif font-bold mb-6">
+                    Our <span class="gold-text">Core Values</span>
+                </h2>
+                <p class="text-xl text-light/70 max-w-3xl mx-auto">
+                    The principles that guide every aspect of our luxury wellness experience
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Value 1 -->
+                <div class="value-card p-8 text-center" style="animation: fadeInUp 1s ease">
+                    <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 pulse-premium">
+                        <span class="text-3xl">⭐</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-light mb-4">Excellence</h3>
+                    <p class="text-light/70 leading-relaxed">
+                        We deliver world-class experiences with meticulous attention to every detail, 
+                        ensuring unparalleled quality in all our services and facilities.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div class="value-card p-8 text-center" style="animation: fadeInUp 1s ease 0.2s both">
+                    <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 pulse-premium">
+                        <span class="text-3xl">❤️</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-light mb-4">Holistic Wellness</h3>
+                    <p class="text-light/70 leading-relaxed">
+                        We nurture complete well-being through integrated approaches that harmonize 
+                        physical health, mental clarity, and spiritual balance.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div class="value-card p-8 text-center" style="animation: fadeInUp 1s ease 0.4s both">
+                    <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 pulse-premium">
+                        <span class="text-3xl">🤝</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-light mb-4">Community</h3>
+                    <p class="text-light/70 leading-relaxed">
+                        We build supportive environments where every member feels valued, 
+                        connected, and empowered in their wellness journey.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-serif font-bold mb-6">
+                    Our <span class="gold-text">Journey</span>
+                </h2>
+                <p class="text-xl text-light/70 max-w-3xl mx-auto">
+                    From humble beginnings to becoming the premier luxury wellness destination
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-12">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item" style="animation: slideInLeft 1s ease">
+                    <div class="timeline-dot"></div>
+                    <div class="service-card-premium p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-semibold text-light">2010</h3>
+                            <span class="service-badge">Foundation</span>
+                        </div>
+                        <p class="text-light/70 leading-relaxed">
+                            Founded with a vision to create a sanctuary where luxury meets wellness. 
+                            Started with a single location and a dedicated team of 10 wellness professionals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item" style="animation: slideInRight 1s ease 0.2s both">
+                    <div class="timeline-dot"></div>
+                    <div class="service-card-premium p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-semibold text-light">2015</h3>
+                            <span class="service-badge">Expansion</span>
+                        </div>
+                        <p class="text-light/70 leading-relaxed">
+                            Expanded our facilities to include state-of-the-art fitness equipment 
+                            and introduced our signature spa treatments. Grew our team to 25 experts.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item" style="animation: slideInLeft 1s ease 0.4s both">
+                    <div class="timeline-dot"></div>
+                    <div class="service-card-premium p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-semibold text-light">2020</h3>
+                            <span class="service-badge">Innovation</span>
+                        </div>
+                        <p class="text-light/70 leading-relaxed">
+                            Launched our premium membership tiers and introduced cutting-edge 
+                            physiotherapy services. Became recognized as a industry leader in luxury wellness.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item" style="animation: slideInRight 1s ease 0.6s both">
+                    <div class="timeline-dot"></div>
+                    <div class="service-card-premium p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-semibold text-light">2025</h3>
+                            <span class="service-badge">Excellence</span>
+                        </div>
+                        <p class="text-light/70 leading-relaxed">
+                            Today, we serve over 5,000 members with a team of 50+ certified professionals. 
+                            Continually innovating to provide the ultimate luxury wellness experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="our-team" class="py-24 bg-dark/50 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-serif font-bold mb-6">
+                    Meet Our <span class="gold-text">Experts</span>
+                </h2>
+                <p class="text-xl text-light/70 max-w-3xl mx-auto">
+                    Our team of certified professionals is dedicated to your wellness journey
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="team-card p-8 text-center" style="animation: fadeInUp 1s ease">
+                    <div class="w-32 h-32 bg-primary/20 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl pulse-premium">
+                        👨‍⚕️
+                    </div>
+                    <h3 class="text-2xl font-semibold text-light mb-2">Dr. Sarah Chen</h3>
+                    <p class="text-primary mb-4 font-semibold">Head Physiotherapist</p>
+                    <p class="text-light/70 mb-6 leading-relaxed">
+                        15+ years experience in sports rehabilitation and injury prevention. 
+                        Specialized in advanced manual therapy techniques and recovery programs.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <span class="service-badge">PhD Physiotherapy</span>
+                        <span class="service-badge">Sports Medicine</span>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card p-8 text-center" style="animation: fadeInUp 1s ease 0.2s both">
+                    <div class="w-32 h-32 bg-primary/20 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl pulse-premium">
+                        💪
+                    </div>
+                    <h3 class="text-2xl font-semibold text-light mb-2">Mike Rodriguez</h3>
+                    <p class="text-primary mb-4 font-semibold">Fitness Director</p>
+                    <p class="text-light/70 mb-6 leading-relaxed">
+                        Certified personal trainer specializing in strength and conditioning. 
+                        Former professional athlete with 12+ years of coaching experience.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <span class="service-badge">NASM Certified</span>
+                        <span class="service-badge">Strength Coach</span>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card p-8 text-center" style="animation: fadeInUp 1s ease 0.4s both">
+                    <div class="w-32 h-32 bg-primary/20 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl pulse-premium">
+                        🧘‍♀️
+                    </div>
+                    <h3 class="text-2xl font-semibold text-light mb-2">Emma Wilson</h3>
+                    <p class="text-primary mb-4 font-semibold">Wellness Director</p>
+                    <p class="text-light/70 mb-6 leading-relaxed">
+                        Expert in holistic therapies and mindfulness practices. 
+                        Certified in multiple wellness modalities with 10+ years of experience.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <span class="service-badge">RYT 500</span>
+                        <span class="service-badge">Mindfulness</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="contact.html" class="btn-premium text-dark px-8 py-4 rounded-2xl font-semibold text-lg">
+                    Meet Our Full Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="value-card p-8 text-center" style="animation: slideInLeft 1s ease">
+                    <div class="text-4xl font-bold gold-text mb-2">15+</div>
+                    <div class="text-light/70 text-lg">Years Experience</div>
+                </div>
+                <div class="value-card p-8 text-center" style="animation: fadeInUp 1s ease 0.2s both">
+                    <div class="text-4xl font-bold gold-text mb-2">5000+</div>
+                    <div class="text-light/70 text-lg">Happy Members</div>
+                </div>
+                <div class="value-card p-8 text-center" style="animation: fadeInUp 1s ease 0.4s both">
+                    <div class="text-4xl font-bold gold-text mb-2">50+</div>
+                    <div class="text-light/70 text-lg">Expert Staff</div>
+                </div>
+                <div class="value-card p-8 text-center" style="animation: slideInRight 1s ease">
+                    <div class="text-4xl font-bold gold-text mb-2">365</div>
+                    <div class="text-light/70 text-lg">Days of Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden bg-gradient-to-r from-primary/10 to-dark/50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-serif font-bold mb-8">
+                Join Our <span class="gold-text">Wellness Family</span>
+            </h2>
+            <p class="text-xl text-light/70 mb-12 max-w-2xl mx-auto">
+                Experience the transformation that comes from being part of a community dedicated to luxury wellness, strength, and balance.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="contact.html" class="btn-premium text-dark px-12 py-6 rounded-2xl font-semibold text-xl">
+                    Start Your Journey
+                </a>
+                <a href="services.html" class="border-2 border-primary text-primary px-12 py-6 rounded-2xl font-semibold text-xl hover:bg-primary hover:text-dark transition-all duration-500">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="footer-premium pt-24 pb-12 relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Section -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-3xl font-serif font-bold gold-text text-glow mb-6">
+                        365 SPA & SPORTS CENTER
+                    </h3>
+                    <p class="text-light/70 mb-8 max-w-md leading-relaxed text-lg">
+                        Your ultimate destination for luxury wellness, strength, and balance. Experience transformation in an atmosphere of unparalleled elegance and sophistication.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon w-12 h-12 bg-darker border border-primary/30 rounded-xl flex items-center justify-center text-light hover:text-primary transition-all duration-500">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-darker border border-primary/30 rounded-xl flex items-center justify-center text-light hover:text-primary transition-all duration-500">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon w-12 h-12 bg-darker border border-primary/30 rounded-xl flex items-center justify-center text-light hover:text-primary transition-all duration-500">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.042-3.441.219-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.017 12.014 0z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-primary font-semibold mb-8 text-xl">Quick Access</h4>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="footer-link text-light/70 hover:text-primary transition-all duration-500 hover:translate-x-2 inline-block text-lg">Home</a></li>
+                        <li><a href="about.html" class="footer-link text-light/70 hover:text-primary transition-all duration-500 hover:translate-x-2 inline-block text-lg">About</a></li>
+                        <li><a href="services.html" class="footer-link text-light/70 hover:text-primary transition-all duration-500 hover:translate-x-2 inline-block text-lg">Services</a></li>
+                        <li><a href="contact.html" class="footer-link text-light/70 hover:text-primary transition-all duration-500 hover:translate-x-2 inline-block text-lg">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-primary font-semibold mb-8 text-xl">Contact Us</h4>
+                    <div class="space-y-4 text-light/70 text-lg">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-primary mt-1">📍</span>
+                            <span>123 Wellness Street<br>Luxury District</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-primary">📞</span>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-primary">✉️</span>
+                            <span>info@365spasports.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-primary">🕒</span>
+                            <span>7:00 AM - 10:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Divider -->
+            <div class="premium-divider my-12"></div>
+
+            <!-- Copyright -->
+            <div class="text-center">
+                <p class="text-light/50 text-lg">
+                    &copy; 2025 QUOLYTECH. All Rights Reserved. | 
+                    <span class="text-primary/70">Luxury • Wellness • Strength • Balance</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Integrated JavaScript -->
+    <script>
+        // Loading Screen Functionality
+        class PremiumLoader {
+            constructor() {
+                this.loadingScreen = document.getElementById('loadingScreen');
+                this.progressBar = document.getElementById('loadingProgress');
+                this.progress = 0;
+                this.init();
+            }
+
+            init() {
+                this.simulateLoading();
+            }
+
+            simulateLoading() {
+                const interval = setInterval(() => {
+                    this.progress += Math.random() * 20;
+                    if (this.progress > 100) {
+                        this.progress = 100;
+                        clearInterval(interval);
+                        this.hideLoadingScreen();
+                    }
+                    this.updateProgressBar();
+                }, 200);
+            }
+
+            updateProgressBar() {
+                if (this.progressBar) {
+                    this.progressBar.style.width = `${this.progress}%`;
+                }
+            }
+
+            hideLoadingScreen() {
+                setTimeout(() => {
+                    this.loadingScreen.style.opacity = '0';
+                    this.loadingScreen.style.visibility = 'hidden';
+                    this.initializePremiumFeatures();
+                }, 800);
+            }
+
+            initializePremiumFeatures() {
+                // Initialize navbar scroll effect
+                this.initNavbar();
+                // Initialize animations
+                this.initAnimations();
+            }
+
+            initNavbar() {
+                const navbar = document.getElementById('navbar');
+                if (navbar) {
+                    window.addEventListener('scroll', () => {
+                        if (window.scrollY > 50) {
+                            navbar.classList.add('navbar-premium');
+                        } else {
+                            navbar.classList.remove('navbar-premium');
+                        }
+                    });
+                }
+            }
+
+            initAnimations() {
+                // Add scroll-triggered animations
+                this.initScrollAnimations();
+            }
+
+            initScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.animationPlayState = 'running';
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all animated elements
+                document.querySelectorAll('[style*="animation"]').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+        }
+
+        // Mobile Menu Functionality
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuButton = document.querySelector('.mobile-menu-button');
+            
+            if (mobileMenu && menuButton && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            new PremiumLoader();
+        });
+
+        // Make toggleMobileMenu globally available
+        window.toggleMobileMenu = toggleMobileMenu;
+    </script>
+</body>
+</html>
